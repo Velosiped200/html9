@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Сайт на Pug
+    link(rel="stylesheet", href="../css/style.css")
+  body 
+    - var games=[{title: 'Gta6', releaseDate: '19 ноября 2026', image: '../1180x665.jpg'},{title: 'Gta5', releaseDate: '17 сентября 2013', image: '../1000x562.jpg'},{title: 'Gta4', releaseDate: '29 апреля 2008', image: '../720x427.jpg'},{title: 'Gta3', releaseDate: '22 октября 2001', image: '../1167x647.jpg'},{title: 'Gta2', releaseDate: '27 октября 1999', image: '../1024x768.jpg'},{title: 'Gta1', releaseDate: '28 ноября 1997', image: '../1280x720.jpg'},{title: 'Red Dead 2', releaseDate: '26 октября 2018', image: '../1024x576.jpg'},{title: 'Minecraft', releaseDate: '18 ноября 2011', image: '../майн.jpg'}]
+    .container
+        h1.title игры
+        p Тут представлены 7 лучших игр по моему мению
+        ul.grid
+            each game in games
+                li.grid__item
+                    article.card
+                        a.card__image(href="")
+                            img(src=game.image)
+                        h2.card__title
+                            a(href="")=game.title 
+                        span.card__date="Дата выхода: "+game.releaseDate
